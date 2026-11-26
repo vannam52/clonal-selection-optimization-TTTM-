@@ -27,26 +27,29 @@ def evaluate_fitness(population, fitness_func):
         
     return fitness_scores
 
-def clone(population, fitness, clone_rate=0.5):
+def clone(population, fitness, clone_rate=0.5, select_rate=0.5):
     """
-    Nhân bản các kháng thể tốt. Kháng thể có điểm càng tốt (thấp) thì nhân bản càng nhiều.
-    (Nhiệm vụ của Người số 2)
+    Chọn những kháng thể tốt nhất và nhân bản vô tính.
+    Kháng thể có điểm lỗi càng thấp (ái lực càng cao) thì số lượng bản sao càng nhiều.
     """
     pop_size = population.shape[0]
     
     # Sắp xếp index của fitness từ thấp (tốt) đến cao (dở)
     sorted_indices = np.argsort(fitness)
     
+    # Chỉ chọn top `select_rate` cá thể tốt nhất để nhân bản
+    num_selected = max(1, int(pop_size * select_rate))
+    selected_indices = sorted_indices[:num_selected]
+    
     clones = []
     clone_fitnesses = []
     
-    # Duyệt qua từng kháng thể đã được xếp hạng
-    for rank, idx in enumerate(sorted_indices):
-        # Công thức: Hạng 1 (rank 0) sẽ được nhân nhiều nhất. Càng về sau số lượng clone càng giảm.
-        # Ví dụ pop_size=100, rank 0 -> 50 clone, rank 49 -> 1 clone.
+    # Duyệt qua từng kháng thể tốt đã được chọn lọc và xếp hạng
+    for rank, idx in enumerate(selected_indices):
+        # Công thức CLONALG: Hạng 1 (rank 0) được nhân nhiều nhất, giảm dần theo thứ hạng.
         num_clones = int(clone_rate * pop_size / (rank + 1))
         
-        # Đảm bảo ít nhất mỗi cá thể được giữ lại 1 bản sao
+        # Đảm bảo ít nhất mỗi cá thể được chọn tạo ra 1 bản sao
         num_clones = max(1, num_clones) 
         
         for _ in range(num_clones):
