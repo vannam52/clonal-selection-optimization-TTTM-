@@ -54,7 +54,7 @@ graph TD
 Trong máy tính, chúng ta không có virus thật, mà thay vào đó là **Bài toán Tối ưu hóa**.
 * Bạn hãy tưởng tượng mình đang đứng trên một dãy núi khổng lồ, sương mù mù mịt. Nhiệm vụ của bạn là phải tìm ra **thung lũng thấp nhất** (Giá trị Min của hàm số toán học Sphere hoặc Rastrigin).
 * Thuật toán sẽ thả ngẫu nhiên 100 người lính (100 kháng thể) xuống dãy núi. Nó sẽ chọn ra những người đang đứng ở vị trí thấp nhất, nhân bản họ lên, và cho họ bước ngẫu nhiên (đột biến) để dò đường tiếp. 
-* **[MỚI CẬP NHẬT] Cơ chế Receptor Editing (Chỉnh sửa thụ thể):** Nếu cứ đi dò dẫm, quân của bạn rất dễ bị kẹt ở một cái hố nhỏ (Local Minima) mà tưởng đó là đáy sâu nhất. Vì vậy, ở mỗi thế hệ, thuật toán sẽ "sa thải" 10% lính kém nhất và thả ngẫu nhiên 10% lính mới tinh xuống các vị trí ngẫu nhiên trên bản đồ. Nhờ vậy, quần thể luôn có sự đột phá mới để nhảy ra khỏi các hố bẫy ảo (như ở hàm Rastrigin).
+* **Cơ chế Receptor Editing (Chỉnh sửa thụ thể):** Nếu cứ đi dò dẫm, quân của bạn rất dễ bị kẹt ở một cái hố nhỏ (Local Minima) mà tưởng đó là đáy sâu nhất. Vì vậy, ở mỗi thế hệ, thuật toán sẽ "sa thải" 10% lính kém nhất và thả ngẫu nhiên 10% lính mới tinh xuống các vị trí ngẫu nhiên trên bản đồ. Nhờ vậy, quần thể luôn có sự đột phá mới để nhảy ra khỏi các hố bẫy ảo (như ở hàm Rastrigin).
 * Cứ lặp đi lặp lại 100-500 vòng lặp (Thế hệ/Generations), đội quân của bạn chắc chắn sẽ "đổ dồn" về đúng cái đáy thấp nhất của dãy núi.
 
 ## 🚀 Các công cụ sử dụng

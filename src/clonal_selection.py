@@ -117,7 +117,12 @@ def receptor_editing(population, fitness, edit_rate, bounds):
     """
     pop_size, dim = population.shape
     num_edit = int(pop_size * edit_rate)
-    
+    if num_edit <= 0:
+        return population.copy()
+    min_val, max_val = bounds
+    if num_edit >= pop_size:
+        return np.random.uniform(min_val, max_val, size=(pop_size, dim))
+
     # Sắp xếp điểm toàn bộ đấu trường từ thấp (tốt) đến cao (dở)
     sorted_indices = np.argsort(fitness)
     
@@ -125,7 +130,6 @@ def receptor_editing(population, fitness, edit_rate, bounds):
     best_indices = sorted_indices[:-num_edit]
     
     # Sinh ra `num_edit` cá thể mới hoàn toàn ngẫu nhiên
-    min_val, max_val = bounds
     new_antibodies = np.random.uniform(min_val, max_val, size=(num_edit, dim))
     
     # Gộp cá thể tốt cũ và cá thể mới lại
